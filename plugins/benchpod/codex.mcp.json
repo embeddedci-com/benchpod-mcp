@@ -7,7 +7,10 @@
         "BENCHPOD_CONNECTION",
         "BENCHPOD_LA_VOLTAGE",
         "BENCHPOD_API_KEY",
-        "BENCHPOD_API_BASE"
+        "BENCHPOD_API_BASE",
+        "RF_CONNECTION",
+        "RF_TOKEN",
+        "RF_CA_FILE"
       ],
       "startup_timeout_sec": 120,
       "tool_timeout_sec": 3720

@@ -101,6 +101,9 @@ app installs the extension and asks for the settings below.
 | Setting | Environment variable | |
 | --- | --- | --- |
 | BenchPod connection | `BENCHPOD_CONNECTION` | The pod's IP address or `host[:port]`, `usb`, or `embeddedci:<device>` for a cloud pod. Leave it empty to tell the agent in chat. |
+| BenchPod RF connection | `RF_CONNECTION` | Use `embeddedci:<name>` for a registered RF agent or its LAN HTTPS address. This is independent of the pod connection. |
+| RF token for local access | `RF_TOKEN` | Only for direct LAN access. Cloud access uses your CLI login or an API key with Control RF. |
+| RF certificate file | `RF_CA_FILE` | Optional path to the LAN agent’s trusted PEM certificate. |
 | Board I/O voltage | `BENCHPOD_LA_VOLTAGE` | `3.3` or `1.8`. Leave it empty and the agent sets it before using the pins. |
 | API key | `BENCHPOD_API_KEY` | For cloud pods and the waveform library. Optional if you have run [`benchpod login`](https://github.com/embeddedci-com/benchpod-cli) on this computer: its session (`~/.config/benchpod-cli/token.json`) is used instead. Create a key at [embeddedci.com/api-keys](https://www.embeddedci.com/api-keys). |
 
@@ -142,6 +145,7 @@ describe each one with its parameters and defaults.
 | USB host (the pod is the host for the board under test) | `usb_host`, `usb_flash`, `usb_check`, `usb_hid` |
 | Timed sequences (steps on the pod's own clock) | `check_sequence`, `run_sequence`, `run_timeline` |
 | Other | `la_step`, `command` |
+| BenchPod RF (Wi-Fi, Bluetooth LE and simulated NB-IoT) | `rf_status`, `rf_wifi_scan`, `rf_ble_scan`, `rf_ble_discover`, `rf_ble_echo`, `rf_nbiot_iq`, `rf_iq_power` |
 | AI Vision board (a camera on the device's screen; LAN or `embeddedci:<name>`) | `vision_cloud_boards`, `vision_connect`, `vision_disconnect`, `vision_status`, `vision_look`, `vision_ocr`, `vision_find`, `vision_wait_for`, `vision_compare`, `vision_screen_health`, `vision_calibrate`, `vision_add_reference`, `vision_press`, `vision_tap` |
 
 If the pod or embeddedci.com refuses a command, the tool error names why (for example

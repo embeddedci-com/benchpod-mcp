@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "benchpod",
   "display_name": "EmbeddedCI BenchPod",
-  "version": "2.0.15",
+  "version": "2.1.0",
   "description": "Drive a BenchPod hardware-in-the-loop bench: flash, power, UART, sensor emulation, logic and analog capture, CAN.",
   "long_description": "Connects Claude to an [EmbeddedCI BenchPod](https://www.embeddedci.com/docs/benchpod-mcp), a hardware-in-the-loop tester wired to your board. Claude can flash a build over SWD, power-cycle the board and wait for its boot log, type into its UART console, pretend to be the sensors it expects (from the sensor library or your own definition), capture logic and analog signals, drive voltages and talk CAN.\n\nThe server runs on your computer and talks to the pod over your network or USB. It needs pod firmware 4.0.0 or later; update a pod on firmware 3.x with `benchpod flash-self` or the firmware update in the web app. A cloud pod (`embeddedci:<device>`) needs an embeddedci.com API key, or a `benchpod login` on this computer.\n\nTools that switch power, flash firmware or drive voltages are marked destructive, so Claude asks before using them.\n\nFlashing needs OpenOCD with the `cmsis_dap_tcp` backend (newer than 0.12.0, for example `brew install --HEAD open-ocd`) on this computer. Everything else works without it.",
   "author": {
@@ -32,7 +32,10 @@
       "env": {
         "BENCHPOD_CONNECTION": "${user_config.connection}",
         "BENCHPOD_LA_VOLTAGE": "${user_config.la_voltage}",
-        "BENCHPOD_API_KEY": "${user_config.api_key}"
+        "BENCHPOD_API_KEY": "${user_config.api_key}",
+        "RF_CONNECTION": "${user_config.rf_connection}",
+        "RF_TOKEN": "${user_config.rf_token}",
+        "RF_CA_FILE": "${user_config.rf_ca_file}"
       }
     }
   },
@@ -524,6 +527,34 @@
     {
       "name": "vision_tap",
       "description": "Tap a point in screen pixels (hold_ms > 0 for a long press)."
+    },
+    {
+      "name": "rf_status",
+      "description": "Get RF agent inventory and capabilities using RF_CONNECTION and the configured credentials."
+    },
+    {
+      "name": "rf_wifi_scan",
+      "description": "Lease the dedicated RF fixture and passively scan 2.4 GHz Wi-Fi."
+    },
+    {
+      "name": "rf_ble_scan",
+      "description": "Scan configured BLE test targets. Handles expire at the end of this call."
+    },
+    {
+      "name": "rf_ble_discover",
+      "description": "Connect to one matching fixture DUT, discover GATT services and disconnect."
+    },
+    {
+      "name": "rf_ble_echo",
+      "description": "Write a known echo characteristic and verify notification and readback."
+    },
+    {
+      "name": "rf_nbiot_iq",
+      "description": "Simulate NB-IoT with IQ samples. Use lab-echo for a valid SIM and UDP echo, lab-bad-sim for failed authentication or lab-reject for an unknown subscriber. No RF transmission."
+    },
+    {
+      "name": "rf_iq_power",
+      "description": "Measure a short simulated SC16 fixture in dBFS, without transmitting."
     }
   ],
   "tools_generated": false,
@@ -570,9 +601,31 @@
     "api_key": {
       "type": "string",
       "title": "embeddedci.com API key",
-      "description": "For cloud pods and the waveform library, unless you have run `benchpod login` on this computer (its session is used instead). Create one at https://www.embeddedci.com/api-keys.",
+      "description": "For cloud pods, BenchPod RF and the waveform library, unless you have run `benchpod login` on this computer (its session is used instead). Create one at https://www.embeddedci.com/api-keys.",
       "required": false,
       "sensitive": true,
+      "default": ""
+    },
+    "rf_connection": {
+      "type": "string",
+      "title": "BenchPod RF connection",
+      "description": "Use embeddedci:<name> for a registered RF agent or its HTTPS address on your network. Leave empty if you do not use RF.",
+      "required": false,
+      "default": ""
+    },
+    "rf_token": {
+      "type": "string",
+      "title": "RF token for local access",
+      "description": "Only for a direct LAN connection. For cloud access use benchpod login or an EmbeddedCI API key with Control RF.",
+      "required": false,
+      "default": "",
+      "sensitive": true
+    },
+    "rf_ca_file": {
+      "type": "string",
+      "title": "RF certificate file",
+      "description": "Optional path to the trusted PEM certificate for direct LAN access.",
+      "required": false,
       "default": ""
     }
   }

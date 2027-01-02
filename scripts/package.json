@@ -8,6 +8,7 @@
     "@modelcontextprotocol/sdk": "1.32.2"
   },
   "overrides": {
-    "tmp": "^0.2.6"
+    "tmp": "^0.2.6",
+    "zod": "^4.6.6"
   }
 }
